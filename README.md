@@ -59,29 +59,55 @@ The application uses Hibernate to automatically create or update the required da
 
 **Note:** Never upload your actual database credentials to GitHub.
 
-## 🚀 Run the Project Locally
+## 🚀 Steps to Run the Project
 
-Follow these steps:
+**Step 1: Open PowerShell**
 
-**Step 1:** Open the project folder in VS Code or PowerShell.
+Open PowerShell on your computer.
 
-**Step 2:** Make sure MySQL is running and database variables are configured.
+**Step 2: Navigate to the Project Folder**
 
-**Step 3:** Start the Spring Boot application:
+```powershell
+cd "C:\Users\alled\OneDrive\Desktop\Announcement API"
+```
 
-```bash
+**Step 3: Configure Maven Path**
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Programs\Apache Maven\apache-maven-3.9.11\bin;$env:Path"
+```
+
+**Step 4: Configure MySQL**
+
+Make sure MySQL is running and set your database environment variables:
+
+```powershell
+$env:DB_URL = 'jdbc:mysql://localhost:3306/announcement_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+$env:DB_USERNAME = 'your_mysql_username'
+$env:DB_PASSWORD = 'your_mysql_password'
+```
+
+**Step 5: Start the Application**
+
+Run the following command:
+
+```powershell
 mvn spring-boot:run
 ```
 
-**Step 4:** Open your browser:
+Wait until the application starts successfully.
 
-Frontend:
+**Step 6: Open the Application**
+
+Open your browser and visit:
+
 http://localhost:8080
 
-Backend API:
-http://localhost:8080/api/announcements
+**Step 7: Stop the Application**
 
-Your application is now ready to use!
+Press `Ctrl + C` in PowerShell to stop the application.
+
+**Note:** Replace the MySQL username and password with your own details. The frontend and backend run together through Spring Boot, so no separate frontend server or Node.js installation is required.
 
 ## 🌐 API Endpoints
 
