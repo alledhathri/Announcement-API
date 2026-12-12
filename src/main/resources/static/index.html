@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcement Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Announcement Center home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 13.5V10.5C4 8.57 5.57 7 7.5 7H10L16.5 3.5V20.5L10 17H7.5C5.57 17 4 15.43 4 13.5ZM20 8V16M18 12H22" /></svg>
+      </span>
+      <span>Announce</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-item active" type="button" data-view="all">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Announcements</span>
+        <span class="nav-count" id="navCount">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <div>
+        <strong id="apiStatusTitle">Connecting...</strong>
+        <span id="apiStatusDetail">Checking API</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+      </button>
+      <div class="topbar-actions">
+        <span class="today" id="todayLabel"></span>
+        <button class="avatar" type="button" aria-label="Account">AC</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>Announcements</h1>
+        </div>
+        <div class="heading-actions">
+          <button class="icon-button refresh-button" id="refreshButton" type="button" aria-label="Refresh announcements" title="Refresh">
+            <svg viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 18 17"/><path d="M20 4V11H13"/></svg>
+          </button>
+          <button class="primary-button" id="newAnnouncementButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg>
+            New announcement
+          </button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Announcement summary">
+        <article class="stat-card">
+          <div class="stat-icon indigo"><svg viewBox="0 0 24 24"><path d="M4 13.5V10.5C4 8.57 5.57 7 7.5 7H10L16.5 3.5V20.5L10 17H7.5C5.57 17 4 15.43 4 13.5Z"/><path d="M19 9C20.3 10 20.3 14 19 15"/></svg></div>
+          <div><span>Total</span><strong id="totalCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M20 11.08V12A8 8 0 1 1 16.2 4.84"/><path d="M20 5L12 13L9 10"/></svg></div>
+          <div><span>Active now</span><strong id="activeCount">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.5 14"/></svg></div>
+          <div><span>Scheduled</span><strong id="scheduledCount">0</strong></div>
+        </article>
+      </section>
+
+      <section class="table-section">
+        <div class="table-toolbar">
+          <div class="tabs" role="tablist" aria-label="Filter announcements">
+            <button class="tab active" type="button" data-filter="all">All <span id="allTabCount">0</span></button>
+            <button class="tab" type="button" data-filter="active">Active <span id="activeTabCount">0</span></button>
+            <button class="tab" type="button" data-filter="scheduled">Scheduled <span id="scheduledTabCount">0</span></button>
+            <button class="tab" type="button" data-filter="expired">Expired <span id="expiredTabCount">0</span></button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16L21 21"/></svg>
+            <input id="searchInput" type="search" placeholder="Search announcements" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Announcement</th>
+                <th>Status</th>
+                <th>Start date</th>
+                <th>End date</th>
+                <th><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="announcementTable"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M4 13.5V10.5C4 8.57 5.57 7 7.5 7H10L16.5 3.5V20.5L10 17H7.5C5.57 17 4 15.43 4 13.5Z"/></svg></div>
+            <h2>No announcements found</h2>
+            <p>Create an announcement or adjust your search.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="announcementModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow" id="modalEyebrow">Create</p>
+          <h2 id="modalTitle">New announcement</h2>
+        </div>
+
+        <button class="icon-button" id="closeModalButton" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <form id="announcementForm">
+        <input type="hidden" id="announcementId">
+        <label class="field">
+          <span>Title <b>*</b></span>
+          <input id="titleInput" name="title" maxlength="150" required placeholder="Enter a clear title">
+          <small><span id="titleCount">0</span>/150</small>
+        </label>
+        <label class="field">
+          <span>Message <b>*</b></span>
+          <textarea id="messageInput" name="message" maxlength="2000" required rows="5" placeholder="Write the announcement message"></textarea>
+          <small><span id="messageCount">0</span>/2000</small>
+        </label>
+        <div class="date-grid">
+          <label class="field">
+            <span>Start date <b>*</b></span>
+            <input id="startDateInput" name="startDate" type="date" required>
+          </label>
+          <label class="field">
+            <span>End date <b>*</b></span>
+            <input id="endDateInput" name="endDate" type="date" required>
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <footer class="modal-footer">
+          <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
+          <button class="primary-button" id="saveButton" type="submit">Create announcement</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal" hidden>
+    <section class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 7H20M9 7V4H15V7M7 7L8 20H16L17 7M10 11V16M14 11V16"/></svg>
+      </div>
+      <h2 id="deleteModalTitle">Delete announcement?</h2>
+      <p id="deleteModalMessage">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="secondary-button" id="cancelDeleteButton" type="button">Cancel</button>
+        <button class="danger-button" id="confirmDeleteButton" type="button">Delete</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

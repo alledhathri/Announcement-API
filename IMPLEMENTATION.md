@@ -2,7 +2,7 @@
 
 ## Project summary
 
-Announcement API is a standalone backend prototype for managing fictional announcements. It has no frontend and does not connect to any real company system. The API stores announcements in MySQL and exposes JSON endpoints for creating, viewing, updating, and deleting them.
+Announcement API is a standalone full-stack prototype for managing fictional announcements. It stores announcements in MySQL, exposes JSON REST endpoints, and includes a responsive browser UI served from the Spring Boot application. It does not connect to any real company system.
 
 ## Technologies
 
@@ -12,6 +12,32 @@ Announcement API is a standalone backend prototype for managing fictional announ
 - MySQL through MySQL Connector/J and JDBC
 - Maven
 - JUnit 5 and Mockito
+- HTML5, CSS, and vanilla JavaScript
+- Spring Boot static resource serving
+
+## Frontend structure
+
+The frontend is intentionally framework-free and located in `src/main/resources/static`:
+
+- `index.html` defines the dashboard, announcement table, create/edit form, delete confirmation, empty states, and status indicators.
+- `styles.css` provides the desktop layout, responsive mobile layout, modal styling, status colors, animations, and interaction states.
+- `app.js` loads records, calculates active/scheduled/expired status, renders counts and tables, and performs REST create/update/delete operations.
+
+The UI is available at `/` and communicates with `/api/announcements` using the browser `fetch` API. Spring Boot serves it in the same origin as the REST API, so no separate frontend server or CORS configuration is required in a normal application run.
+
+## Frontend behavior
+
+- The dashboard requests `GET /api/announcements` on load and on manual refresh.
+- Search and status filters are applied in the browser without additional API requests.
+- Active status is defined as `startDate <= today <= endDate`.
+- Scheduled and expired states are calculated from the user's local date.
+- Create submits `POST /api/announcements`.
+- Edit submits `PUT /api/announcements/{id}`.
+- Delete submits `DELETE /api/announcements/{id}` after confirmation.
+- API errors are extracted from the backend's `ApiError` response and shown in form or toast states.
+- The sidebar shows live API availability after loading and refresh operations.
+- The `/` shortcut focuses search when no modal is open.
+- The UI uses character counters and disables save controls while requests are in progress.
 
 ## Request flow and package responsibilities
 
@@ -23,6 +49,7 @@ An HTTP request is handled by the controller, validated against a request DTO, p
 - `entity`: maps the `Announcement` Java object to the `announcements` MySQL table.
 - `dto`: defines the request and response JSON schemas.
 - `exception`: defines application errors and the global REST error response.
+- `static`: contains the browser dashboard, styles, and JavaScript API client.
 
 ## Data model
 
@@ -73,9 +100,9 @@ Bean Validation rejects blank or missing titles and messages, values longer than
 
 ## Database configuration and credentials
 
-The JDBC URL can be supplied as `DB_URL`; when omitted, it defaults to a local MySQL URL for development. `DB_USERNAME` and `DB_PASSWORD` are required environment variables with no source-code defaults. Do not commit credentials to source control.
+`application.properties` accepts either a JDBC URL through `DB_URL` with credentials from `DB_USERNAME` and `DB_PASSWORD`, or a host configuration using `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD`. When both sets are present, the `DB_*` values take precedence. The application has no source-code credential defaults.
 
-For Vercel or another cloud host, use a hosted MySQL database and set the three variables in that host's private environment-variable settings. A MySQL server running only on a developer's computer is not reachable by the cloud deployment.
+For Vercel or another cloud host, use a hosted MySQL database and set one complete configuration group in that host's private environment-variable settings. A MySQL server running only on a developer's computer is not reachable by the cloud deployment.
 
 ## Automated tests
 
@@ -105,11 +132,24 @@ The API was run locally against MySQL and the following behaviors were exercised
 - A missing ID returned `404`; deleting an existing record returned `204`.
 - Temporary verification records were removed after the checks.
 
+## Frontend verification
+
+The static frontend assets were syntax-checked and reviewed in an integrated browser:
+
+- JavaScript passed `node --check`.
+- The dashboard loaded and displayed the summary cards and filter controls.
+- The create/edit modal opened with default dates and character counters.
+- The modal and close controls use Escape-key and backdrop-dismiss behavior.
+- API loading failures display `API unavailable`, an explanatory empty state, and a toast.
+- Once Spring Boot is running with a valid MySQL connection, the UI performs the same CRUD operations documented for the REST API.
+
+The frontend itself does not contain backend test doubles or simulated records. Without Spring Boot and MySQL, `/api/announcements` is unavailable and the UI correctly reports that state.
+
 ## Vercel deployment preparation and current status
 
 The project includes a root `Dockerfile` for Vercel's Container Runtime, a `.dockerignore`, and `server.port=${PORT:8080}`. The container defaults to port `80` while local runs default to `8080`. The README describes setting database variables in the Vercel project.
 
-The Vercel deployment itself has **not** been completed or verified. It requires a hosted MySQL database and a Vercel deployment configured with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`. Docker was not available locally to build the image; Vercel would build it from the Dockerfile.
+The Vercel deployment itself has **not** been completed or verified. It requires a hosted MySQL database and a Vercel deployment configured with either the `DB_*` or `MYSQL*` environment-variable group. Docker was not available locally to build the image; Vercel would build it from the Dockerfile.
 
 ## Known environment note
 
