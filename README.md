@@ -1,31 +1,51 @@
-# Announcement API
+# 📢 Announcement API
 
-A beginner-friendly REST API and responsive web interface for creating and managing announcements with scheduled visibility. It uses Java 21, Spring Boot, Spring Data JPA (Hibernate), JDBC with MySQL, HTML, CSS, vanilla JavaScript, Maven, and JUnit.
+A simple and user-friendly web application to create, manage, and schedule announcements.
 
-## What you need
+This project allows users to publish important information, update existing announcements, and control when announcements should be displayed.
+
+## 🛠️ Technologies Used
+
+- **Java 21** – Backend development
+- **Spring Boot** – Building REST APIs
+- **Hibernate & Spring Data JPA** – Database operations
+- **JDBC & MySQL** – Database connectivity and storage
+- **HTML, CSS & JavaScript** – Frontend development
+- **Maven** – Dependency management
+- **JUnit** – Application testing
+- **Docker** – Containerization
+
+## ✨ Key Features
+
+- 📌 Create new announcements.
+- 📋 View all announcements.
+- ✏️ Edit announcement details.
+- 🗑️ Delete announcements.
+- 📅 Schedule announcements using start and end dates.
+- 🟢 View currently active announcements.
+- 🔍 Search and filter announcements.
+- 📱 Responsive design for desktop and mobile.
+- 🔔 Display success and error notifications.
+
+## ⚙️ Requirements
+
+Before running the project, install:
 
 - Java 21
-- Maven 3.9 or newer
-- MySQL 8 or newer
-- Postman (optional, for trying the API)
+- Maven 3.9+
+- MySQL 8+
+- Postman (optional)
 
-## Set up MySQL
+## 🗄️ Database Setup
 
-Start MySQL and create a database:
+1. Start your MySQL server.
+2. Create a database using:
 
 ```sql
 CREATE DATABASE announcement_db;
 ```
 
-The application reads the MySQL connection values from environment variables and does not include source-code credentials. You can use either the JDBC-style variables or the host-style variables below. Set one complete group in your local environment and never commit real credentials:
-
-- `DB_URL` (for example, `jdbc:mysql://localhost:3306/announcement_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`)
-- `DB_USERNAME`
-- `DB_PASSWORD`
-
-Alternatively, configure `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD`. If both groups are set, `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` take precedence.
-
-For PowerShell, set the JDBC-style variables in the terminal before starting the application. Replace the username and password examples with your own local MySQL account:
+3. Configure your database connection using environment variables:
 
 ```powershell
 $env:DB_URL = 'jdbc:mysql://localhost:3306/announcement_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
@@ -33,134 +53,98 @@ $env:DB_USERNAME = 'your_mysql_username'
 $env:DB_PASSWORD = 'your_mysql_password'
 ```
 
-Hibernate creates or updates the `announcements` table when the application starts. Hibernate uses the MySQL JDBC driver to communicate with the database.
+Replace the username and password with your MySQL credentials.
 
-## Run locally
+The application uses Hibernate to automatically create or update the required database table.
 
-1. Make sure MySQL is running and the environment variables above are set.
-2. Open PowerShell in the project directory.
-3. If Maven is installed but `mvn` is not recognized in PowerShell, add its `bin` directory to the current terminal's `PATH`. For the user-local Maven 3.9.11 installation:
+**Note:** Never upload your actual database credentials to GitHub.
 
-   ```powershell
-   $env:Path = "$env:LOCALAPPDATA\Programs\Apache Maven\apache-maven-3.9.11\bin;$env:Path"
-   ```
+## 🚀 Run the Project Locally
 
-4. Start the application:
+Follow these steps:
 
-   ```powershell
-   mvn spring-boot:run
-   ```
+**Step 1:** Open the project folder in VS Code or PowerShell.
 
-   Keep the terminal open while the application runs. Stop it with `Ctrl+C`.
+**Step 2:** Make sure MySQL is running and database variables are configured.
 
-The frontend is at `http://localhost:8080`; the API is at `http://localhost:8080/api/announcements`.
-
-## Web interface
-
-The self-contained frontend is served by Spring Boot from `src/main/resources/static` and provides:
-
-- A responsive announcement dashboard
-- Total, active-now, and scheduled announcement cards
-- All, active, scheduled, and expired filters
-- Text search with `/` keyboard focus shortcut
-- Create and edit forms with character counters
-- Inclusive date-range validation
-- Custom delete confirmation
-- Manual refresh and live API connection status
-- Loading animations, empty states, API error states, and toast notifications
-- Mobile navigation and responsive table layouts
-
-The UI calls the same REST endpoints used in Postman. It does not require Node.js or a separate frontend build; HTML, CSS, and JavaScript are served directly by Spring Boot.
-
-## Deploy on Vercel
-
-Vercel's Container Runtime (currently in Beta) can run this Spring Boot application from the root `Dockerfile`. The Docker image builds the app with Java 21 and listens on Vercel's default container port (`80`); local runs continue to use port `8080`.
-
-The local MySQL service on your computer cannot be reached by a cloud deployment. Create a hosted MySQL database first, then deploy:
-
-1. Push this project to GitHub and import that repository into Vercel.
-2. Select the **Container** framework preset if Vercel does not detect it automatically.
-3. Add either `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`, or the five `MYSQL*` variables in the Vercel project's environment-variable settings. Use the hosted database's connection details and credentials; do not put credentials in the repository.
-4. Deploy and test `https://YOUR-VERCEL-DOMAIN/api/announcements/visible`.
-
-Review Vercel's Container Runtime availability, limits, and pricing before deploying: [Vercel Container Runtime](https://vercel.com/docs/functions/runtimes/container). Database hosting and pricing are separate from Vercel.
-
-## Run tests
+**Step 3:** Start the Spring Boot application:
 
 ```bash
-mvn test
+mvn spring-boot:run
 ```
 
-The unit tests use a fixed date and a mocked repository, so they do not require a running MySQL server.
+**Step 4:** Open your browser:
 
-## API endpoints
+Frontend:
+http://localhost:8080
 
-All request and response bodies use JSON. Dates use the `YYYY-MM-DD` format.
+Backend API:
+http://localhost:8080/api/announcements
 
-| Method | Path | Purpose |
+Your application is now ready to use!
+
+## 🌐 API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/announcements` | Create an announcement |
-| `GET` | `/api/announcements` | List all announcements (including scheduled and expired records) |
-| `GET` | `/api/announcements/{id}` | Get one announcement |
-| `PUT` | `/api/announcements/{id}` | Replace an announcement |
-| `DELETE` | `/api/announcements/{id}` | Delete an announcement |
-| `GET` | `/api/announcements/visible` | List announcements visible today |
+| POST | `/api/announcements` | Create announcement |
+| GET | `/api/announcements` | View all announcements |
+| GET | `/api/announcements/{id}` | View announcement by ID |
+| PUT | `/api/announcements/{id}` | Update announcement |
+| DELETE | `/api/announcements/{id}` | Delete announcement |
+| GET | `/api/announcements/visible` | View active announcements |
 
-Successful responses use `201 Created` for `POST`, `200 OK` for `GET` and `PUT`, and `204 No Content` for `DELETE`.
+## 📝 Sample Announcement
 
-`GET /api/announcements/visible` includes an announcement when `startDate <= today <= endDate`. Its start and end dates are inclusive. This endpoint omits future and expired announcements; the general list endpoint remains available for management.
-
-### Example create request
-
-```http
-POST /api/announcements
-Content-Type: application/json
-```
+Example request:
 
 ```json
 {
-  "title": "Library schedule",
+  "title": "Library Schedule",
   "message": "The library will close at 6 PM this week.",
   "startDate": "2026-12-12",
   "endDate": "2026-12-20"
 }
 ```
 
-The successful response is `201 Created` and includes the generated ID and timestamps:
+The system checks the dates automatically:
 
-```json
-{
-  "id": 1,
-  "title": "Library schedule",
-  "message": "The library will close at 6 PM this week.",
-  "startDate": "2026-12-12",
-  "endDate": "2026-12-20",
-  "createdAt": "2026-12-12T09:04:27.827034",
-  "updatedAt": "2026-12-12T09:04:27.827034"
-}
+- **Scheduled:** Announcement start date is in the future.
+- **Active:** Today's date is between the start and end dates.
+- **Expired:** Announcement end date has passed.
+
+Both start and end dates are included in the active period.
+
+## 🧪 Run Tests
+
+To execute the project tests, run:
+
+```bash
+mvn test
 ```
 
-Titles and messages cannot be blank. Titles are limited to 150 characters, messages to 2000 characters, and the end date cannot be earlier than the start date.
+JUnit tests check the application logic without requiring a running MySQL server.
 
-Each successful `POST` creates a new announcement, even if its request body matches a previous request. Repeating a `GET` does not change data. Repeating a `PUT` updates the same ID; repeating a `DELETE` returns `404` after the first deletion.
+## ☁️ Deployment
 
-## Error responses
+The project can be deployed using Docker and Vercel Container Runtime.
 
-Errors use a JSON body with a timestamp, HTTP status, message, and (for invalid fields) a map of validation errors. Missing announcement IDs return `404`; invalid request data returns `400`.
+Basic deployment steps:
 
-## Try it in Postman
+1. Push the project to GitHub.
+2. Import the GitHub repository into Vercel.
+3. Configure the hosted MySQL database credentials.
+4. Set the required environment variables.
+5. Deploy the application and test the API.
 
-1. Start the API and open Postman.
-2. Send the example `POST` request above to `http://localhost:8080/api/announcements`.
-3. Try `GET http://localhost:8080/api/announcements/visible` to see announcements active today.
-4. Use the other endpoint paths from the table to retrieve, update, or delete an announcement.
+**Note:** Vercel Container Runtime is a Beta feature. Check its availability, limits, and pricing before deployment. A hosted MySQL database is also required.
 
-## Try the web interface
+## 🎯 Project Objective
 
-1. Start the Spring Boot application.
-2. Open `http://localhost:8080`.
-3. Create an announcement with the **New announcement** button.
-4. Use the status tabs or search box to filter records.
-5. Use an announcement's edit or delete button to update or remove it.
+The main objective of this project is to make announcement management simple and efficient.
 
-The browser preview should show `API connected` once the backend is available. If the API cannot be reached, it shows `API unavailable` and an explanatory empty state.
+For example, a college can publish examination schedules, event updates, holiday notices, and other important information. Students can view announcements during their valid dates without needing manual updates.
+
+---
+
+**Built with Java, Spring Boot and MySQL ❤️**
