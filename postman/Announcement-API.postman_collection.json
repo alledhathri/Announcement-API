@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Announcement API",
+    "description": "Requests for the beginner-friendly Announcement API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "announcementId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create announcement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Library schedule\",\n  \"message\": \"The library will close at 6 PM this week.\",\n  \"startDate\": \"2026-12-12\",\n  \"endDate\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/announcements"
+      }
+    },
+    {
+      "name": "List all announcements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/announcements"
+      }
+    },
+    {
+      "name": "List visible announcements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/announcements/visible"
+      }
+    },
+    {
+      "name": "Get announcement",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/announcements/{{announcementId}}"
+      }
+    },
+    {
+      "name": "Update announcement",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated library schedule\",\n  \"message\": \"The library will close at 5 PM this week.\",\n  \"startDate\": \"2026-12-12\",\n  \"endDate\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/announcements/{{announcementId}}"
+      }
+    },
+    {
+      "name": "Delete announcement",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/announcements/{{announcementId}}"
+      }
+    }
+  ]
+}

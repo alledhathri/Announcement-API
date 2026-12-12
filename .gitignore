@@ -1,0 +1,10 @@
+target/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.idea/
+.vscode/
+*.iml
+.github/modernize/
