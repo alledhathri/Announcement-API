@@ -7,4 +7,5 @@ target/
 .idea/
 .vscode/
 *.iml
+.vercel/
 .github/modernize/

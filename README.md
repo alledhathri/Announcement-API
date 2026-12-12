@@ -43,6 +43,19 @@ mvn spring-boot:run
 
 The API is available at `http://localhost:8080`.
 
+## Deploy on Vercel
+
+Vercel's Container Runtime (currently in Beta) can run this Spring Boot application from the root `Dockerfile`. The Docker image builds the app with Java 21 and listens on Vercel's default container port (`80`); local runs continue to use port `8080`.
+
+The local MySQL service on your computer cannot be reached by a cloud deployment. Create a hosted MySQL database first, then deploy:
+
+1. Push this project to GitHub and import that repository into Vercel.
+2. Select the **Container** framework preset if Vercel does not detect it automatically.
+3. Add `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` in the Vercel project's environment-variable settings. Use the hosted database's JDBC URL and credentials; do not put credentials in the repository.
+4. Deploy and test `https://YOUR-VERCEL-DOMAIN/api/announcements/visible`.
+
+Review Vercel's Container Runtime availability, limits, and pricing before deploying: [Vercel Container Runtime](https://vercel.com/docs/functions/runtimes/container). Database hosting and pricing are separate from Vercel.
+
 ## Run tests
 
 ```bash
